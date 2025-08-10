@@ -28,9 +28,7 @@ export default function HomeScreen() {
               <Text className="text-white text-2xl font-bold mb-2">
                 Scan Waste
               </Text>
-              <Text className="text-white/80">
-                Use AI to identify and sort
-              </Text>
+              <Text className="text-white/80">Use AI to identify and sort</Text>
             </View>
             <View className="bg-white/20 rounded-full p-4">
               <Ionicons name="camera" size={32} color="white" />
