@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { StatCard, ActionButton, GlassCard } from '../src/components';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -36,44 +37,42 @@ export default function HomeScreen() {
           </View>
         </TouchableOpacity>
 
-        <View className="flex-row mb-6 gap-4">
-          <View className="flex-1 bg-blue-50 rounded-xl p-4">
-            <View className="flex-row items-center justify-between mb-2">
-              <Ionicons name="scan" size={24} color="#3B82F6" />
-              <Text className="text-blue-600 text-xs">Today</Text>
-            </View>
-            <Text className="text-2xl font-bold text-gray-900">12</Text>
-            <Text className="text-gray-600 text-sm">Items scanned</Text>
-          </View>
-
-          <View className="flex-1 bg-green-50 rounded-xl p-4">
-            <View className="flex-row items-center justify-between mb-2">
-              <Ionicons name="leaf" size={24} color="#10B981" />
-              <Text className="text-green-600 text-xs">This month</Text>
-            </View>
-            <Text className="text-2xl font-bold text-gray-900">2.4kg</Text>
-            <Text className="text-gray-600 text-sm">CO₂ saved</Text>
-          </View>
+        <View className="flex-row mb-6 gap-3">
+          <StatCard
+            icon="scan"
+            value="12"
+            label="Items scanned"
+            accent="blue"
+            period="Today"
+            className="flex-1"
+          />
+          <StatCard
+            icon="leaf"
+            value="2.4kg"
+            label="CO₂ saved"
+            accent="green"
+            period="This month"
+            className="flex-1"
+          />
         </View>
 
-        <View className="flex-row mb-6 gap-4">
-          <View className="flex-1 bg-amber-50 rounded-xl p-4">
-            <View className="flex-row items-center justify-between mb-2">
-              <Ionicons name="trophy" size={24} color="#F59E0B" />
-              <Text className="text-amber-600 text-xs">Score</Text>
-            </View>
-            <Text className="text-2xl font-bold text-gray-900">89%</Text>
-            <Text className="text-gray-600 text-sm">Accuracy</Text>
-          </View>
-
-          <View className="flex-1 bg-purple-50 rounded-xl p-4">
-            <View className="flex-row items-center justify-between mb-2">
-              <Ionicons name="trending-up" size={24} color="#8B5CF6" />
-              <Text className="text-purple-600 text-xs">Progress</Text>
-            </View>
-            <Text className="text-2xl font-bold text-gray-900">+15%</Text>
-            <Text className="text-gray-600 text-sm">This week</Text>
-          </View>
+        <View className="flex-row mb-6 gap-3">
+          <StatCard
+            icon="trophy"
+            value="89%"
+            label="Accuracy"
+            accent="amber"
+            period="Score"
+            className="flex-1"
+          />
+          <StatCard
+            icon="trending-up"
+            value="+15%"
+            label="This week"
+            accent="purple"
+            period="Progress"
+            className="flex-1"
+          />
         </View>
 
         <View className="mb-6">
@@ -103,25 +102,25 @@ export default function HomeScreen() {
           <Text className="text-lg font-semibold text-gray-900 mb-3">
             Quick Tips
           </Text>
-          <View className="bg-secondary/20 rounded-xl p-4">
+          <GlassCard
+            className="bg-gradient-to-r from-secondary/30 to-primary/20 p-4"
+            intensity="light"
+          >
             <View className="flex-row items-start">
-              <Ionicons
-                name="information-circle"
-                size={24}
-                color="#0F766E"
-                style={{ marginRight: 10 }}
-              />
+              <View className="bg-primary/20 rounded-full p-2 mr-3">
+                <Ionicons name="bulb" size={20} color="#0F766E" />
+              </View>
               <View className="flex-1">
-                <Text className="font-medium text-gray-900 mb-1">
-                  Did you know?
+                <Text className="font-semibold text-gray-900 mb-2">
+                  💡 Did you know?
                 </Text>
-                <Text className="text-sm text-gray-600">
+                <Text className="text-gray-700 leading-5">
                   Rinsing containers before recycling helps prevent
-                  contamination and improves recycling quality.
+                  contamination and improves recycling quality by up to 40%.
                 </Text>
               </View>
             </View>
-          </View>
+          </GlassCard>
         </View>
       </ScrollView>
     </SafeAreaView>
