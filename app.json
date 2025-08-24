@@ -15,7 +15,7 @@
 		},
 		"ios": {
 			"supportsTablet": true,
-			"bundleIdentifier": "com.martab.app"
+			"bundleIdentifier": "com.tarteeb.app"
 		},
 		"android": {
 			"adaptiveIcon": {
@@ -23,7 +23,7 @@
 				"backgroundColor": "#0F766E"
 			},
 			"edgeToEdgeEnabled": true,
-			"package": "com.martab.app"
+			"package": "com.tarteeb.app"
 		},
 		"web": {
 			"favicon": "./assets/favicon.png",
