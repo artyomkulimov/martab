@@ -1,48 +1,48 @@
 {
-  "expo": {
-    "name": "martab",
-    "slug": "martab",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "scheme": "martab",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0F766E"
-    },
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.martab.app"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0F766E"
-      },
-      "edgeToEdgeEnabled": true,
-      "package": "com.martab.app"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png",
-      "bundler": "metro"
-    },
-    "plugins": [
-      "expo-router",
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Allow Martab to access your camera to scan waste items."
-        }
-      ],
-      [
-        "expo-location",
-        {
-          "locationAlwaysAndWhenInUsePermission": "Allow Martab to access your location to find nearby recycling facilities."
-        }
-      ]
-    ]
-  }
+	"expo": {
+		"name": "tarteeb",
+		"slug": "tarteeb",
+		"version": "1.0.0",
+		"orientation": "portrait",
+		"icon": "./assets/icon.png",
+		"userInterfaceStyle": "light",
+		"newArchEnabled": true,
+		"scheme": "tarteeb",
+		"splash": {
+			"image": "./assets/splash-icon.png",
+			"resizeMode": "contain",
+			"backgroundColor": "#0F766E"
+		},
+		"ios": {
+			"supportsTablet": true,
+			"bundleIdentifier": "com.martab.app"
+		},
+		"android": {
+			"adaptiveIcon": {
+				"foregroundImage": "./assets/adaptive-icon.png",
+				"backgroundColor": "#0F766E"
+			},
+			"edgeToEdgeEnabled": true,
+			"package": "com.martab.app"
+		},
+		"web": {
+			"favicon": "./assets/favicon.png",
+			"bundler": "metro"
+		},
+		"plugins": [
+			"expo-router",
+			[
+				"expo-camera",
+				{
+					"cameraPermission": "Allow Tarteeb to access your camera to scan waste items."
+				}
+			],
+			[
+				"expo-location",
+				{
+					"locationAlwaysAndWhenInUsePermission": "Allow Tarteeb to access your location to find nearby recycling facilities."
+				}
+			]
+		]
+	}
 }
