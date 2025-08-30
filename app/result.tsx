@@ -1,357 +1,208 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Image,
-  ScrollView,
-  Alert,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import * as Haptics from 'expo-haptics';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-interface WasteClassification {
-  type: string;
-  category: string;
-  confidence: number;
-  binType: 'blue' | 'green' | 'gray' | 'black' | 'red';
-  binName: string;
-  instructions: string[];
-  recyclable: boolean;
-  preparation: string[];
-  environmentalImpact: string;
-  alternativeDisposal?: string;
-}
-
-const mockClassifyWaste = (): WasteClassification => {
-  const classifications: WasteClassification[] = [
-    {
-      type: 'Plastic Bottle',
-      category: 'Plastic',
-      confidence: 92,
-      binType: 'blue',
-      binName: 'Recycling Bin',
-      instructions: [
-        'Empty the bottle completely',
-        'Rinse with water',
-        'Remove cap and label if possible',
-        'Place in blue recycling bin',
-      ],
-      recyclable: true,
-      preparation: ['Rinse clean', 'Remove cap'],
-      environmentalImpact: 'Saves 2.5kg CO₂ when recycled',
-      alternativeDisposal: 'Return to bottle deposit machine for refund',
-    },
-    {
-      type: 'Aluminum Can',
-      category: 'Metal',
-      confidence: 95,
-      binType: 'gray',
-      binName: 'Metal Recycling',
-      instructions: [
-        'Empty the can',
-        'Rinse if needed',
-        'Crush to save space',
-        'Place in gray metal bin',
-      ],
-      recyclable: true,
-      preparation: ['Rinse', 'Crush flat'],
-      environmentalImpact: 'Saves 95% energy vs new production',
-    },
-    {
-      type: 'Food Waste',
-      category: 'Organic',
-      confidence: 88,
-      binType: 'green',
-      binName: 'Compost Bin',
-      instructions: [
-        'Remove any packaging',
-        'Place in green compost bin',
-        'Can be used for home composting',
-      ],
-      recyclable: false,
-      preparation: ['Remove packaging'],
-      environmentalImpact: 'Reduces methane emissions when composted',
-    },
-  ];
-
-  return classifications[Math.floor(Math.random() * classifications.length)];
-};
+import React, { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { classifyWaste, ApiWasteResult } from "../services/api";
+import { saveScanResult } from "../utils/storage";
+import { getBinIcon } from "../utils/binUtils";
+import { LoadingCard, ErrorCard, ActionButtons } from "../components";
 
 export default function ResultScreen() {
-  const { imageUri } = useLocalSearchParams<{ imageUri: string }>();
-  const router = useRouter();
-  const [classification, setClassification] =
-    useState<WasteClassification | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [saved, setSaved] = useState(false);
+	const { imageUri } = useLocalSearchParams<{ imageUri: string }>();
+	const router = useRouter();
+	const [result, setResult] = useState<ApiWasteResult | null>(null);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (imageUri) {
-      classifyImage();
-    }
-  }, [imageUri]);
+	useEffect(() => {
+		if (imageUri) {
+			analyzeImage();
+		}
+	}, [imageUri]);
 
-  const classifyImage = async () => {
-    setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    const result = mockClassifyWaste();
-    setClassification(result);
-    setLoading(false);
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-  };
+	const analyzeImage = async () => {
+		try {
+			setLoading(true);
+			setError(null);
 
-  const saveToHistory = async () => {
-    if (!classification) return;
+			const response = await classifyWaste(imageUri);
 
-    try {
-      const history = await AsyncStorage.getItem('scanHistory');
-      const historyArray = history ? JSON.parse(history) : [];
+			if (response.success && response.data) {
+				setResult(response.data);
+				await saveScanResult({
+					imageUri,
+					wasteType: response.data.wasteType,
+					binType: response.data.binType,
+					binName: response.data.binName,
+					instructions: response.data.instructions,
+					co2Impact: response.data.co2Impact,
+				});
+			} else {
+				setError(response.error || "Failed to analyze image");
+			}
+		} catch (err) {
+			setError("Something went wrong. Please try again.");
+			console.error("Analysis error:", err);
+		} finally {
+			setLoading(false);
+		}
+	};
 
-      const newEntry = {
-        id: Date.now().toString(),
-        imageUri,
-        classification,
-        timestamp: new Date().toISOString(),
-      };
+	const handleRetry = () => {
+		analyzeImage();
+	};
 
-      historyArray.unshift(newEntry);
-      await AsyncStorage.setItem(
-        'scanHistory',
-        JSON.stringify(historyArray.slice(0, 50))
-      );
+	const handleGoBack = () => {
+		router.replace("/");
+	};
 
-      setSaved(true);
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+	const handleDiscard = () => {
+		router.replace("/scan");
+	};
 
-      setTimeout(() => {
-        router.back();
-      }, 1000);
-    } catch (error) {
-      Alert.alert('Error', 'Failed to save to history');
-    }
-  };
+	const handleContinue = () => {
+		router.replace("/stats");
+	};
 
-  const getBinColor = (binType: string) => {
-    const colors = {
-      blue: 'bg-blue-500',
-      green: 'bg-green-500',
-      gray: 'bg-gray-500',
-      black: 'bg-gray-900',
-      red: 'bg-red-500',
-    };
-    return colors[binType as keyof typeof colors] || 'bg-gray-500';
-  };
+	if (loading) {
+		return (
+			<View className="flex-1 bg-white">
+				<SafeAreaView className="bg-white border-b border-gray-100">
+					<View className="flex-row items-center px-4">
+						<TouchableOpacity onPress={handleGoBack}>
+							<Ionicons
+								name="arrow-back"
+								size={24}
+								color="#374151"
+							/>
+						</TouchableOpacity>
+					</View>
+				</SafeAreaView>
 
-  const getBinIcon = (binType: string) => {
-    const icons = {
-      blue: 'recycle',
-      green: 'leaf',
-      gray: 'cube-outline',
-      black: 'trash-can',
-      red: 'alert-circle',
-    };
-    return icons[binType as keyof typeof icons] || 'trash-can';
-  };
+				{imageUri && (
+					<View className="h-80 bg-gray-100">
+						<Image
+							source={{ uri: imageUri }}
+							className="w-full h-full"
+							resizeMode="cover"
+						/>
+					</View>
+				)}
 
-  return (
-    <>
-      <Stack.Screen
-        options={{
-          headerShown: true,
-          title: 'Classification Result',
-          headerStyle: { backgroundColor: '#0F766E' },
-          headerTintColor: 'white',
-          headerTitleStyle: { fontWeight: '600' },
-        }}
-      />
-      <SafeAreaView className="flex-1 bg-white">
-        <ScrollView className="flex-1">
-          {imageUri && (
-            <View className="relative">
-              <Image
-                source={{ uri: imageUri }}
-                className="w-full h-64"
-                resizeMode="cover"
-              />
-              {loading && (
-                <View className="absolute inset-0 bg-black/50 items-center justify-center">
-                  <View className="bg-white rounded-full p-4">
-                    <Text className="text-primary font-semibold">
-                      Analyzing...
-                    </Text>
-                  </View>
-                </View>
-              )}
-            </View>
-          )}
+				<SafeAreaView className="flex-1 justify-center items-center px-6">
+					<LoadingCard
+						title="Analyzing Image"
+						description="Our AI is identifying your waste item and determining the best disposal method"
+					/>
+				</SafeAreaView>
+			</View>
+		);
+	}
 
-          {classification && !loading && (
-            <View className="px-5 py-6">
-              <View className="flex-row items-center justify-between mb-4">
-                <View>
-                  <Text className="text-2xl font-bold text-gray-900">
-                    {classification.type}
-                  </Text>
-                  <Text className="text-gray-600">
-                    {classification.category}
-                  </Text>
-                </View>
-                <View className="items-center">
-                  <View className="bg-primary/10 rounded-full px-3 py-1 mb-1">
-                    <Text className="text-primary font-semibold">
-                      {classification.confidence}%
-                    </Text>
-                  </View>
-                  <Text className="text-xs text-gray-600">Confidence</Text>
-                </View>
-              </View>
+	return (
+		<View className="flex-1 bg-white">
+			<SafeAreaView className="bg-white border-b border-gray-100">
+				<View className="flex-row items-center px-4">
+					<TouchableOpacity onPress={handleGoBack}>
+						<Ionicons name="arrow-back" size={24} color="#374151" />
+					</TouchableOpacity>
+				</View>
+			</SafeAreaView>
 
-              <View
-                className={`${getBinColor(
-                  classification.binType
-                )} rounded-xl p-4 mb-6`}
-              >
-                <View className="flex-row items-center justify-between mb-3">
-                  <View className="flex-row items-center">
-                    <MaterialCommunityIcons
-                      name={getBinIcon(classification.binType) as any}
-                      size={32}
-                      color="white"
-                    />
-                    <View className="ml-3">
-                      <Text className="text-white font-bold text-lg">
-                        {classification.binName}
-                      </Text>
-                      <Text className="text-white/80 text-sm">
-                        {classification.recyclable
-                          ? 'Recyclable'
-                          : 'Non-recyclable'}
-                      </Text>
-                    </View>
-                  </View>
-                  {classification.recyclable && (
-                    <Ionicons name="checkmark-circle" size={24} color="white" />
-                  )}
-                </View>
-              </View>
+			<ScrollView className="flex-1">
+				{imageUri && (
+					<View className="h-80 bg-gray-100">
+						<Image
+							source={{ uri: imageUri }}
+							className="w-full h-full"
+							resizeMode="cover"
+						/>
+					</View>
+				)}
 
-              <View className="mb-6">
-                <Text className="text-lg font-semibold text-gray-900 mb-3">
-                  Disposal Instructions
-                </Text>
-                {classification.instructions.map((instruction, index) => (
-                  <View key={index} className="flex-row items-start mb-2">
-                    <View className="bg-primary/10 rounded-full w-6 h-6 items-center justify-center mr-3 mt-0.5">
-                      <Text className="text-primary text-xs font-semibold">
-                        {index + 1}
-                      </Text>
-                    </View>
-                    <Text className="flex-1 text-gray-700">{instruction}</Text>
-                  </View>
-                ))}
-              </View>
+				<View className="p-6">
+					{result && !loading && !error && (
+						<View>
+							<View className="mb-6">
+								<Text className="text-2xl font-bold text-gray-900 mb-2">
+									{result.wasteType}
+								</Text>
+								{result.confidence && (
+									<View className="flex-row items-center">
+										<View className="bg-green-100 rounded-full px-3 py-1 mr-2">
+											<Text className="text-green-800 font-semibold text-xs">
+												{result.confidence}% match
+											</Text>
+										</View>
+									</View>
+								)}
+							</View>
+							<ActionButtons
+								onDiscard={handleDiscard}
+								onContinue={handleContinue}
+							/>
+							<View
+								className={`${
+									result.binType === "recycling"
+										? "bg-green-500"
+										: result.binType === "compost"
+											? "bg-amber-600"
+											: "bg-gray-500"
+								} rounded-2xl p-6 mb-6 shadow-sm`}
+							>
+								<View className="flex-row items-center mb-4">
+									<View className="bg-white/20 rounded-full p-3 mr-4">
+										<Ionicons
+											name={getBinIcon(result.binType)}
+											size={28}
+											color="white"
+										/>
+									</View>
+									<Text className="text-white text-xl font-bold flex-1">
+										{result.binName}
+									</Text>
+								</View>
+								<Text className="text-white text-base leading-6 font-medium">
+									{result.instructions}
+								</Text>
+							</View>
 
-              {classification.preparation.length > 0 && (
-                <View className="bg-amber-50 rounded-xl p-4 mb-6">
-                  <View className="flex-row items-center mb-2">
-                    <Ionicons name="alert-circle" size={20} color="#F59E0B" />
-                    <Text className="ml-2 font-semibold text-gray-900">
-                      Preparation Required
-                    </Text>
-                  </View>
-                  {classification.preparation.map((prep, index) => (
-                    <Text key={index} className="text-gray-700 ml-7">
-                      • {prep}
-                    </Text>
-                  ))}
-                </View>
-              )}
+							{result.co2Impact > 0 && (
+								<View className="bg-green-50 border border-green-200 rounded-xl p-5">
+									<View className="flex-row items-center">
+										<View className="bg-green-100 rounded-full p-2 mr-3">
+											<Ionicons
+												name="leaf"
+												size={24}
+												color="#10B981"
+											/>
+										</View>
+										<View className="flex-1">
+											<Text className="text-green-900 text-base font-bold">
+												+{result.co2Impact}kg CO₂ Saved
+											</Text>
+											<Text className="text-green-700 text-xs">
+												Great job on proper sorting!
+											</Text>
+										</View>
+									</View>
+								</View>
+							)}
+						</View>
+					)}
+				</View>
 
-              <View className="bg-green-50 rounded-xl p-4 mb-6">
-                <View className="flex-row items-center mb-2">
-                  <Ionicons name="leaf" size={20} color="#10B981" />
-                  <Text className="ml-2 font-semibold text-gray-900">
-                    Environmental Impact
-                  </Text>
-                </View>
-                <Text className="text-gray-700 ml-7">
-                  {classification.environmentalImpact}
-                </Text>
-              </View>
-
-              {classification.alternativeDisposal && (
-                <View className="bg-blue-50 rounded-xl p-4 mb-6">
-                  <View className="flex-row items-center mb-2">
-                    <Ionicons name="bulb" size={20} color="#3B82F6" />
-                    <Text className="ml-2 font-semibold text-gray-900">
-                      Alternative Option
-                    </Text>
-                  </View>
-                  <Text className="text-gray-700 ml-7">
-                    {classification.alternativeDisposal}
-                  </Text>
-                </View>
-              )}
-
-              <TouchableOpacity
-                className="bg-primary/10 rounded-xl p-4 mb-4"
-                activeOpacity={0.8}
-              >
-                <View className="flex-row items-center justify-between">
-                  <View className="flex-row items-center">
-                    <Ionicons name="location" size={24} color="#0F766E" />
-                    <View className="ml-3">
-                      <Text className="font-semibold text-gray-900">
-                        Nearest Facility
-                      </Text>
-                      <Text className="text-sm text-gray-600">
-                        Al Warsan Recycling Center • 2.3 km
-                      </Text>
-                    </View>
-                  </View>
-                  <Ionicons name="chevron-forward" size={20} color="#0F766E" />
-                </View>
-              </TouchableOpacity>
-
-              <View className="flex-row gap-3">
-                <TouchableOpacity
-                  onPress={saveToHistory}
-                  disabled={saved}
-                  className={`flex-1 ${
-                    saved ? 'bg-green-500' : 'bg-primary'
-                  } rounded-xl py-4`}
-                  activeOpacity={0.8}
-                >
-                  <View className="flex-row items-center justify-center">
-                    <Ionicons
-                      name={saved ? 'checkmark-circle' : 'save'}
-                      size={20}
-                      color="white"
-                    />
-                    <Text className="text-white font-semibold ml-2">
-                      {saved ? 'Saved!' : 'Save to History'}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  onPress={() => router.back()}
-                  className="flex-1 bg-gray-200 rounded-xl py-4"
-                  activeOpacity={0.8}
-                >
-                  <Text className="text-gray-900 font-semibold text-center">
-                    Scan Another
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
-        </ScrollView>
-      </SafeAreaView>
-    </>
-  );
+				<View className="p-6">
+					{error && (
+						<ErrorCard
+							title="Analysis Failed"
+							message={error}
+							onRetry={handleRetry}
+						/>
+					)}
+				</View>
+			</ScrollView>
+		</View>
+	);
 }

@@ -1,141 +1,129 @@
-import React from "react";
-import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { StatCard, ActionButton, GlassCard } from "../components";
+import { useRouter, useFocusEffect } from "expo-router";
+import { getStoredStats, ScanStats } from "../utils/storage";
+import { IconButton } from "../components";
 
 export default function HomeScreen() {
 	const router = useRouter();
+	const [stats, setStats] = useState<ScanStats>({
+		totalScans: 0,
+		recycledItems: 0,
+		compostItems: 0,
+		trashItems: 0,
+		co2Saved: 0
+	});
+
+	useEffect(() => {
+		loadStats();
+	}, []);
+
+	useFocusEffect(
+		React.useCallback(() => {
+			loadStats();
+		}, [])
+	);
+
+	const loadStats = async () => {
+		const storedStats = await getStoredStats();
+		setStats(storedStats);
+	};
 
 	return (
 		<SafeAreaView className="flex-1 bg-white">
-			<ScrollView className="flex-1 px-5">
-				<View className="mt-6 mb-4">
-					<Text className="text-3xl font-bold text-gray-900">
-						مرحباً
-					</Text>
-					<Text className="text-3xl font-bold text-gray-900">
-						Welcome
-					</Text>
-					<Text className="text-gray-600 mt-2">
-						Sort your waste properly with AI assistance
-					</Text>
-				</View>
-
-				<TouchableOpacity
-					onPress={() => router.push("/scan")}
-					className="bg-primary rounded-2xl p-8 mb-6 shadow-sm"
-					activeOpacity={0.8}
-				>
-					<View className="flex-row items-center justify-between">
-						<View>
-							<Text className="text-white text-2xl font-bold mb-2">
-								Scan Waste
-							</Text>
-							<Text className="text-white/80">
-								Use AI to identify and sort
-							</Text>
+			<ScrollView className="flex-1 px-6">
+				<View className="mt-8 mb-8">
+					<View className="items-center mb-8">
+						<View className="bg-primary/10 rounded-full p-5 mb-3">
+							<Ionicons name="leaf" size={40} color="#0F766E" />
 						</View>
-						<View className="bg-white/20 rounded-full p-4">
-							<Ionicons name="camera" size={32} color="white" />
-						</View>
+						<Text className="text-2xl font-bold text-gray-900 text-center mb-2">
+							Tarteeb
+						</Text>
+						<Text className="text-base text-gray-600 text-center">
+							Sort your waste with AI
+						</Text>
 					</View>
-				</TouchableOpacity>
 
-				<View className="flex-row mb-6 gap-3">
-					<StatCard
-						icon="scan"
-						value="12"
-						label="Items scanned"
-						accent="blue"
-						period="Today"
-						className="flex-1"
+					<IconButton
+						onPress={() => router.push("/scan")}
+						icon="camera"
+						title="Start Scanning"
+						className="bg-primary rounded-2xl px-8 py-6 shadow-sm mb-8"
 					/>
-					<StatCard
-						icon="leaf"
-						value="2.4kg"
-						label="CO₂ saved"
-						accent="green"
-						period="This month"
-						className="flex-1"
-					/>
-				</View>
 
-				<View className="flex-row mb-6 gap-3">
-					<StatCard
-						icon="trophy"
-						value="89%"
-						label="Accuracy"
-						accent="amber"
-						period="Score"
-						className="flex-1"
-					/>
-					<StatCard
-						icon="trending-up"
-						value="+15%"
-						label="This week"
-						accent="purple"
-						period="Progress"
-						className="flex-1"
-					/>
-				</View>
-
-				<View className="mb-6">
-					<Text className="text-lg font-semibold text-gray-900 mb-3">
-						Recent Activity
-					</Text>
-					{[1, 2, 3].map((item) => (
-						<View
-							key={item}
-							className="flex-row items-center bg-gray-50 rounded-xl p-4 mb-3"
-						>
-							<View className="bg-gray-200 rounded-lg w-12 h-12 mr-3" />
-							<View className="flex-1">
-								<Text className="font-medium text-gray-900">
-									Plastic Bottle
-								</Text>
-								<Text className="text-sm text-gray-600">
-									Recycling Bin • 2 hours ago
-								</Text>
+					{stats.totalScans > 0 && (
+						<View>
+							<Text className="text-lg font-bold text-gray-900 mb-4">
+								Your Impact
+							</Text>
+							
+							<View className="bg-gray-50 rounded-xl p-6 mb-4">
+								<View className="flex-row items-center justify-between mb-4">
+									<View className="flex-row items-center">
+										<View className="bg-primary/10 rounded-full p-2 mr-3">
+											<Ionicons name="scan" size={20} color="#0F766E" />
+										</View>
+										<Text className="text-gray-600">Total Scans</Text>
+									</View>
+								</View>
+								
+								<View className="flex-row justify-between">
+									<View className="flex-1 items-center">
+										<Text className="text-lg font-bold text-green-600 mb-1">
+											{stats.recycledItems}
+										</Text>
+										<Text className="text-xs text-gray-600 text-center">
+											Recycled
+										</Text>
+									</View>
+									<View className="flex-1 items-center">
+										<Text className="text-lg font-bold text-amber-600 mb-1">
+											{stats.compostItems}
+										</Text>
+										<Text className="text-xs text-gray-600 text-center">
+											Composted
+										</Text>
+									</View>
+									<View className="flex-1 items-center">
+										<Text className="text-lg font-bold text-gray-600 mb-1">
+											{stats.trashItems}
+										</Text>
+										<Text className="text-xs text-gray-600 text-center">
+											Trash
+										</Text>
+									</View>
+								</View>
 							</View>
-							<Ionicons
-								name="checkmark-circle"
-								size={24}
-								color="#10B981"
-							/>
+
+							{stats.co2Saved > 0 && (
+								<View className="bg-green-50 rounded-xl p-4">
+									<View className="flex-row items-center">
+										<Ionicons name="leaf" size={24} color="#10B981" />
+										<View className="ml-3">
+											<Text className="text-base font-bold text-gray-900">
+												{stats.co2Saved.toFixed(1)}kg CO₂ Saved
+											</Text>
+											<Text className="text-xs text-gray-600">
+												Environmental impact this month
+											</Text>
+										</View>
+									</View>
+								</View>
+							)}
 						</View>
-					))}
-				</View>
+					)}
 
-				<View className="mb-10">
-					<Text className="text-lg font-semibold text-gray-900 mb-3">
-						Quick Tips
-					</Text>
-					<GlassCard
-						className="bg-gradient-to-r from-secondary/30 to-primary/20 p-4"
-						intensity="light"
-					>
-						<View className="flex-row items-start">
-							<View className="bg-primary/20 rounded-full p-2 mr-3">
-								<Ionicons
-									name="bulb"
-									size={20}
-									color="#0F766E"
-								/>
-							</View>
-							<View className="flex-1">
-								<Text className="font-semibold text-gray-900 mb-2">
-									💡 Did you know?
-								</Text>
-								<Text className="text-gray-700 leading-5">
-									Rinsing containers before recycling helps
-									prevent contamination and improves recycling
-									quality by up to 40%.
-								</Text>
-							</View>
+					{stats.totalScans === 0 && (
+						<View className="bg-gray-50 rounded-xl p-6 items-center">
+							<Ionicons name="scan-circle-outline" size={48} color="#9CA3AF" />
+							<Text className="text-gray-600 mt-3 text-center">
+								Start scanning to track your environmental impact
+							</Text>
 						</View>
-					</GlassCard>
+					)}
 				</View>
 			</ScrollView>
 		</SafeAreaView>

@@ -1,4 +1,4 @@
-export { GlassCard } from './GlassCard';
-export { StatCard } from './StatCard';
-export { ActionButton } from './ActionButton';
-export { WasteTypeCard } from './WasteTypeCard';
+export { IconButton } from "./IconButton";
+export { LoadingCard } from "./LoadingCard";
+export { ErrorCard } from "./ErrorCard";
+export { ActionButtons } from "./ActionButtons";

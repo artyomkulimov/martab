@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { Tabs, Stack } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -32,6 +32,7 @@ export default function RootLayout() {
           name="index"
           options={{
             title: 'Home',
+            headerShown: false,
             tabBarIcon: ({ color, size }) => (
               <Ionicons name="home" size={size} color={color} />
             ),
@@ -41,18 +42,27 @@ export default function RootLayout() {
           name="scan"
           options={{
             title: 'Scan',
+            headerShown: false,
             tabBarIcon: ({ color, size }) => (
               <Ionicons name="camera" size={size} color={color} />
             ),
           }}
         />
         <Tabs.Screen
-          name="history"
+          name="stats"
           options={{
-            title: 'History',
+            title: 'Statistics',
+            headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="time" size={size} color={color} />
+              <Ionicons name="bar-chart" size={size} color={color} />
             ),
+          }}
+        />
+        <Tabs.Screen
+          name="result"
+          options={{
+            href: null,
+            headerShown: false,
           }}
         />
       </Tabs>
