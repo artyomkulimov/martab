@@ -99,6 +99,32 @@ const updateStats = async (newScan: ScanResult): Promise<void> => {
   }
 };
 
+export const removeScanResult = async (scanId: string): Promise<void> => {
+  try {
+    const existingResults = await getScanResults();
+    const scanToRemove = existingResults.find(scan => scan.id === scanId);
+    
+    if (!scanToRemove) {
+      return;
+    }
+    
+    const updatedResults = existingResults.filter(scan => scan.id !== scanId);
+    await AsyncStorage.setItem(STORAGE_KEYS.SCAN_RESULTS, JSON.stringify(updatedResults));
+    const currentStats = await getStoredStats();
+    const updatedStats: ScanStats = {
+      totalScans: Math.max(0, currentStats.totalScans - 1),
+      recycledItems: Math.max(0, currentStats.recycledItems - (scanToRemove.binType === 'recycling' ? 1 : 0)),
+      compostItems: Math.max(0, currentStats.compostItems - (scanToRemove.binType === 'compost' ? 1 : 0)),
+      trashItems: Math.max(0, currentStats.trashItems - (scanToRemove.binType === 'trash' ? 1 : 0)),
+      co2Saved: Math.max(0, currentStats.co2Saved - Math.max(0, scanToRemove.co2Impact)),
+    };
+
+    await AsyncStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(updatedStats));
+  } catch (error) {
+    console.error('Error removing scan result:', error);
+  }
+};
+
 export const clearAllData = async (): Promise<void> => {
   try {
     await AsyncStorage.multiRemove([STORAGE_KEYS.SCAN_RESULTS, STORAGE_KEYS.STATS]);

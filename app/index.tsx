@@ -53,10 +53,11 @@ export default function HomeScreen() {
 						title="Start Scanning"
 						className="bg-primary rounded-2xl px-8 py-6 shadow-sm mb-8"
 					/>
+					
 
 					{stats.totalScans > 0 && (
 						<View>
-							<Text className="text-lg font-bold text-gray-900 mb-4">
+							<Text className="text-lg font-bold text-gray-900 my-4">
 								Your Impact
 							</Text>
 							
