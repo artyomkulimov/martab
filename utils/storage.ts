@@ -1,22 +1,23 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BinType } from '../services/api';
 
 export interface ScanResult {
   id: string;
   timestamp: string;
   imageUri: string;
   wasteType: string;
-  binType: 'recycling' | 'compost' | 'trash';
+  binType: BinType;
   binName: string;
   instructions: string;
-  co2Impact: number; 
 }
 
 export interface ScanStats {
   totalScans: number;
   recycledItems: number;
   compostItems: number;
+  donatedItems: number;
+  hazardousItems: number;
   trashItems: number;
-  co2Saved: number;
 }
 
 const STORAGE_KEYS = {
@@ -66,8 +67,9 @@ export const getStoredStats = async (): Promise<ScanStats> => {
       totalScans: 0,
       recycledItems: 0,
       compostItems: 0,
+      donatedItems: 0,
+      hazardousItems: 0,
       trashItems: 0,
-      co2Saved: 0,
     };
   } catch (error) {
     console.error('Error getting stats:', error);
@@ -75,8 +77,9 @@ export const getStoredStats = async (): Promise<ScanStats> => {
       totalScans: 0,
       recycledItems: 0,
       compostItems: 0,
+      donatedItems: 0,
+      hazardousItems: 0,
       trashItems: 0,
-      co2Saved: 0,
     };
   }
 };
@@ -89,8 +92,9 @@ const updateStats = async (newScan: ScanResult): Promise<void> => {
       totalScans: currentStats.totalScans + 1,
       recycledItems: currentStats.recycledItems + (newScan.binType === 'recycling' ? 1 : 0),
       compostItems: currentStats.compostItems + (newScan.binType === 'compost' ? 1 : 0),
+      donatedItems: currentStats.donatedItems + (newScan.binType === 'donation' ? 1 : 0),
+      hazardousItems: currentStats.hazardousItems + (newScan.binType === 'hazardous' ? 1 : 0),
       trashItems: currentStats.trashItems + (newScan.binType === 'trash' ? 1 : 0),
-      co2Saved: currentStats.co2Saved + Math.max(0, newScan.co2Impact),
     };
 
     await AsyncStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(updatedStats));
@@ -115,8 +119,9 @@ export const removeScanResult = async (scanId: string): Promise<void> => {
       totalScans: Math.max(0, currentStats.totalScans - 1),
       recycledItems: Math.max(0, currentStats.recycledItems - (scanToRemove.binType === 'recycling' ? 1 : 0)),
       compostItems: Math.max(0, currentStats.compostItems - (scanToRemove.binType === 'compost' ? 1 : 0)),
+      donatedItems: Math.max(0, currentStats.donatedItems - (scanToRemove.binType === 'donation' ? 1 : 0)),
+      hazardousItems: Math.max(0, currentStats.hazardousItems - (scanToRemove.binType === 'hazardous' ? 1 : 0)),
       trashItems: Math.max(0, currentStats.trashItems - (scanToRemove.binType === 'trash' ? 1 : 0)),
-      co2Saved: Math.max(0, currentStats.co2Saved - Math.max(0, scanToRemove.co2Impact)),
     };
 
     await AsyncStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(updatedStats));

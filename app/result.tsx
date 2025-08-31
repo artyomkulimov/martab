@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { classifyWaste, ApiWasteResult } from "../services/api";
@@ -64,7 +63,6 @@ export default function ResultScreen() {
 					binType: result.binType,
 					binName: result.binName,
 					instructions: result.instructions,
-					co2Impact: result.co2Impact,
 				});
 				setIsSaved(true);
 			} catch (error) {
@@ -127,10 +125,15 @@ export default function ResultScreen() {
 								<View
 									className={`${
 										result.binType === "recycling"
-											? "bg-green-500"
+											? "bg-blue-500"
 											: result.binType === "compost"
-												? "bg-amber-600"
-												: "bg-gray-500"
+												? "bg-green-500"
+												: result.binType === "donation"
+													? "bg-purple-500"
+													: result.binType ===
+														  "hazardous"
+														? "bg-red-500"
+														: "bg-gray-500"
 									} rounded-2xl p-6 mb-6 shadow-sm`}
 								>
 									<View className="flex-row items-center mb-4">
@@ -151,29 +154,6 @@ export default function ResultScreen() {
 										{result.instructions}
 									</Text>
 								</View>
-
-								{result.co2Impact > 0 && (
-									<View className="bg-green-50 border border-green-200 rounded-xl p-5 mb-6">
-										<View className="flex-row items-center">
-											<View className="bg-green-100 rounded-full p-2 mr-3">
-												<Ionicons
-													name="leaf"
-													size={24}
-													color="#10B981"
-												/>
-											</View>
-											<View className="flex-1">
-												<Text className="text-green-900 text-base font-bold">
-													+{result.co2Impact}kg CO₂
-													Saved
-												</Text>
-												<Text className="text-green-700 text-xs">
-													Great job on proper sorting!
-												</Text>
-											</View>
-										</View>
-									</View>
-								)}
 							</View>
 						)}
 						{error && (

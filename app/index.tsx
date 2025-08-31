@@ -12,8 +12,9 @@ export default function HomeScreen() {
 		totalScans: 0,
 		recycledItems: 0,
 		compostItems: 0,
+		donatedItems: 0,
+		hazardousItems: 0,
 		trashItems: 0,
-		co2Saved: 0
 	});
 
 	useEffect(() => {
@@ -53,24 +54,29 @@ export default function HomeScreen() {
 						title="Start Scanning"
 						className="bg-primary rounded-2xl px-8 py-6 shadow-sm mb-8"
 					/>
-					
 
 					{stats.totalScans > 0 && (
 						<View>
 							<Text className="text-lg font-bold text-gray-900 my-4">
 								Your Impact
 							</Text>
-							
+
 							<View className="bg-gray-50 rounded-xl p-6 mb-4">
 								<View className="flex-row items-center justify-between mb-4">
 									<View className="flex-row items-center">
 										<View className="bg-primary/10 rounded-full p-2 mr-3">
-											<Ionicons name="scan" size={20} color="#0F766E" />
+											<Ionicons
+												name="scan"
+												size={20}
+												color="#0F766E"
+											/>
 										</View>
-										<Text className="text-gray-600">Total Scans</Text>
+										<Text className="text-gray-600">
+											Total Scans
+										</Text>
 									</View>
 								</View>
-								
+
 								<View className="flex-row justify-between">
 									<View className="flex-1 items-center">
 										<Text className="text-lg font-bold text-green-600 mb-1">
@@ -98,30 +104,19 @@ export default function HomeScreen() {
 									</View>
 								</View>
 							</View>
-
-							{stats.co2Saved > 0 && (
-								<View className="bg-green-50 rounded-xl p-4">
-									<View className="flex-row items-center">
-										<Ionicons name="leaf" size={24} color="#10B981" />
-										<View className="ml-3">
-											<Text className="text-base font-bold text-gray-900">
-												{stats.co2Saved.toFixed(1)}kg CO₂ Saved
-											</Text>
-											<Text className="text-xs text-gray-600">
-												Environmental impact this month
-											</Text>
-										</View>
-									</View>
-								</View>
-							)}
 						</View>
 					)}
 
 					{stats.totalScans === 0 && (
 						<View className="bg-gray-50 rounded-xl p-6 items-center">
-							<Ionicons name="scan-circle-outline" size={48} color="#9CA3AF" />
+							<Ionicons
+								name="scan-circle-outline"
+								size={48}
+								color="#9CA3AF"
+							/>
 							<Text className="text-gray-600 mt-3 text-center">
-								Start scanning to track your environmental impact
+								Start scanning to track your environmental
+								impact
 							</Text>
 						</View>
 					)}
