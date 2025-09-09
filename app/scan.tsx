@@ -23,7 +23,7 @@ export default function ScanScreen() {
 		React.useCallback(() => {
 			setIsFocused(true);
 			return () => setIsFocused(false);
-		}, []),
+		}, [])
 	);
 
 	const takePicture = async () => {
@@ -59,11 +59,21 @@ export default function ScanScreen() {
 
 	if (!permission.granted) {
 		return (
-			<SafeAreaView className="flex-1 items-center justify-center bg-black px-6">
+			<SafeAreaView
+				className="flex-1 items-center justify-center bg-black px-6"
+				edges={["top"]}
+			>
 				<Ionicons name="camera-outline" size={64} color="white" />
-				<Text className="mb-6 mt-4 text-center text-lg text-white">Camera access required</Text>
-				<TouchableOpacity onPress={requestPermission} className="rounded-full bg-primary px-8 py-3">
-					<Text className="font-semibold text-white">Allow Camera</Text>
+				<Text className="mb-6 mt-4 text-center text-lg text-white">
+					Camera access required
+				</Text>
+				<TouchableOpacity
+					onPress={requestPermission}
+					className="rounded-full bg-primary px-8 py-3"
+				>
+					<Text className="font-semibold text-white">
+						Allow Camera
+					</Text>
 				</TouchableOpacity>
 			</SafeAreaView>
 		);
@@ -101,7 +111,9 @@ export default function ScanScreen() {
 							/>
 							<View
 								className="absolute inset-0 rounded-3xl"
-								style={{ backgroundColor: "rgba(255,255,255,0.03)" }}
+								style={{
+									backgroundColor: "rgba(255,255,255,0.03)",
+								}}
 							/>
 						</View>
 						<Text className="mt-4 text-center text-sm text-white">
@@ -114,7 +126,11 @@ export default function ScanScreen() {
 							onPress={() => setTorchOn((v) => !v)}
 							className="rounded-full bg-white/20 p-3"
 						>
-							<Ionicons name={torchOn ? "flash" : "flash-off"} size={22} color="white" />
+							<Ionicons
+								name={torchOn ? "flash" : "flash-off"}
+								size={22}
+								color="white"
+							/>
 						</TouchableOpacity>
 					</View>
 
@@ -128,11 +144,17 @@ export default function ScanScreen() {
 								{isProcessing ? (
 									<Text className="text-white">...</Text>
 								) : (
-									<Ionicons name="scan" size={30} color="white" />
+									<Ionicons
+										name="scan"
+										size={30}
+										color="white"
+									/>
 								)}
 							</View>
 						</TouchableOpacity>
-						<Text className="mt-2 text-xs uppercase tracking-wide text-white">Tap to scan</Text>
+						<Text className="mt-2 text-xs uppercase tracking-wide text-white">
+							Tap to scan
+						</Text>
 					</View>
 				</View>
 			</SafeAreaView>

@@ -23,7 +23,7 @@ export default function ScanDetailScreen() {
 	};
 
 	return (
-		<SafeAreaView className="flex-1 bg-white">
+		<SafeAreaView className="flex-1 bg-white" edges={["top"]}>
 			<View className="border-b border-gray-100 bg-white pb-2">
 				<View className="flex-row items-center justify-between px-4">
 					<TouchableOpacity onPress={() => router.back()}>
