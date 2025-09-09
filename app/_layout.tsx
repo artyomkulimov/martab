@@ -33,9 +33,7 @@ export default function RootLayout() {
 					options={{
 						title: "Home",
 						headerShown: false,
-						tabBarIcon: ({ color, size }) => (
-							<Ionicons name="home" size={size} color={color} />
-						),
+						tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
 					}}
 				/>
 				<Tabs.Screen
@@ -43,9 +41,7 @@ export default function RootLayout() {
 					options={{
 						title: "Scan",
 						headerShown: false,
-						tabBarIcon: ({ color, size }) => (
-							<Ionicons name="camera" size={size} color={color} />
-						),
+						tabBarIcon: ({ color, size }) => <Ionicons name="camera" size={size} color={color} />,
 					}}
 				/>
 				<Tabs.Screen
@@ -54,11 +50,7 @@ export default function RootLayout() {
 						title: "Statistics",
 						headerShown: false,
 						tabBarIcon: ({ color, size }) => (
-							<Ionicons
-								name="bar-chart"
-								size={size}
-								color={color}
-							/>
+							<Ionicons name="bar-chart" size={size} color={color} />
 						),
 					}}
 				/>

@@ -3,19 +3,28 @@ import { View, Text, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { CameraView, useCameraPermissions } from "expo-camera";
-import { useRouter } from "expo-router";
+import { useRouter, useFocusEffect } from "expo-router";
 
 export default function ScanScreen() {
 	const [permission, requestPermission] = useCameraPermissions();
 	const [isProcessing, setIsProcessing] = useState(false);
+	const [torchOn, setTorchOn] = useState(false);
+	const [isFocused, setIsFocused] = useState(false);
 	const cameraRef = useRef<CameraView>(null);
 	const router = useRouter();
 
 	useEffect(() => {
 		if (permission && !permission.granted && permission.canAskAgain) {
 			requestPermission();
-		} 
+		}
 	}, [permission]);
+
+	useFocusEffect(
+		React.useCallback(() => {
+			setIsFocused(true);
+			return () => setIsFocused(false);
+		}, []),
+	);
 
 	const takePicture = async () => {
 		if (!cameraRef.current) return;
@@ -42,7 +51,7 @@ export default function ScanScreen() {
 
 	if (!permission) {
 		return (
-			<SafeAreaView className="flex-1 bg-black items-center justify-center">
+			<SafeAreaView className="flex-1 items-center justify-center bg-black">
 				<Text className="text-white">Loading camera...</Text>
 			</SafeAreaView>
 		);
@@ -50,18 +59,11 @@ export default function ScanScreen() {
 
 	if (!permission.granted) {
 		return (
-			<SafeAreaView className="flex-1 bg-black items-center justify-center px-6">
+			<SafeAreaView className="flex-1 items-center justify-center bg-black px-6">
 				<Ionicons name="camera-outline" size={64} color="white" />
-				<Text className="text-white text-lg text-center mt-4 mb-6">
-					Camera access required
-				</Text>
-				<TouchableOpacity
-					onPress={requestPermission}
-					className="bg-primary px-8 py-3 rounded-full"
-				>
-					<Text className="text-white font-semibold">
-						Allow Camera
-					</Text>
+				<Text className="mb-6 mt-4 text-center text-lg text-white">Camera access required</Text>
+				<TouchableOpacity onPress={requestPermission} className="rounded-full bg-primary px-8 py-3">
+					<Text className="font-semibold text-white">Allow Camera</Text>
 				</TouchableOpacity>
 			</SafeAreaView>
 		);
@@ -69,27 +71,39 @@ export default function ScanScreen() {
 
 	return (
 		<View className="flex-1 bg-black">
-			<CameraView
-				ref={cameraRef}
-				className="absolute top-0 right-0 bottom-0 left-0"
-				facing="back"
-			/>
-			<SafeAreaView className="absolute top-0 right-0 bottom-0 left-0">
+			{isFocused && (
+				<CameraView
+					ref={cameraRef}
+					className="absolute bottom-0 left-0 right-0 top-0"
+					facing="back"
+					enableTorch={torchOn}
+				/>
+			)}
+			<SafeAreaView className="absolute bottom-0 left-0 right-0 top-0">
 				<View className="flex-1">
 					<View className="flex-1 items-center justify-center">
-						<View className="w-80 h-80 border-2 border-white/50 rounded-3xl" />
-						<Text className="text-white text-sm mt-4 text-center">
+						<View className="h-80 w-80 rounded-3xl border-2 border-white/50" />
+						<Text className="mt-4 text-center text-sm text-white">
 							Position waste item within frame
 						</Text>
+					</View>
+
+					<View className="absolute right-4 top-4">
+						<TouchableOpacity
+							onPress={() => setTorchOn((v) => !v)}
+							className="rounded-full bg-white/20 p-3"
+						>
+							<Ionicons name={torchOn ? "flash" : "flash-off"} size={22} color="white" />
+						</TouchableOpacity>
 					</View>
 
 					<View className="absolute bottom-8 left-0 right-0 items-center">
 						<TouchableOpacity
 							onPress={takePicture}
 							disabled={isProcessing}
-							className="bg-white rounded-full p-1"
+							className="rounded-full bg-white p-1"
 						>
-							<View className="bg-primary rounded-full w-16 h-16 items-center justify-center">
+							<View className="h-16 w-16 items-center justify-center rounded-full bg-primary">
 								{isProcessing ? (
 									<Text className="text-white">...</Text>
 								) : (
@@ -97,9 +111,7 @@ export default function ScanScreen() {
 								)}
 							</View>
 						</TouchableOpacity>
-						<Text className="text-white text-xs mt-2 uppercase tracking-wide">
-							Tap to scan
-						</Text>
+						<Text className="mt-2 text-xs uppercase tracking-wide text-white">Tap to scan</Text>
 					</View>
 				</View>
 			</SafeAreaView>

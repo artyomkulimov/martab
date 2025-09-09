@@ -6,6 +6,7 @@ import { classifyWaste, ApiWasteResult } from "../services/api";
 import { saveScanResult } from "../utils/storage";
 import { getBinIcon } from "../utils/binUtils";
 import { LoadingCard, ErrorCard, ActionButtons } from "../components";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ResultScreen() {
 	const { imageUri } = useLocalSearchParams<{ imageUri: string }>();
@@ -73,8 +74,8 @@ export default function ResultScreen() {
 	};
 
 	return (
-		<View className="flex-1 bg-white">
-			<View className="bg-white border-b border-gray-100 pt-12 pb-2">
+		<SafeAreaView className="flex-1 bg-white">
+			<View className="border-b border-gray-100 bg-white pb-2 pt-2">
 				<View className="flex-row items-center px-4">
 					<TouchableOpacity onPress={handleGoBack}>
 						<Ionicons name="arrow-back" size={24} color="#374151" />
@@ -85,16 +86,12 @@ export default function ResultScreen() {
 			<ScrollView className="flex-1">
 				{imageUri && (
 					<View className="h-80 bg-gray-100">
-						<Image
-							source={{ uri: imageUri }}
-							className="w-full h-full"
-							resizeMode="cover"
-						/>
+						<Image source={{ uri: imageUri }} className="h-full w-full" resizeMode="cover" />
 					</View>
 				)}
 
 				{loading ? (
-					<View className="flex-1 justify-center items-center px-6 min-h-96 pt-10">
+					<View className="min-h-96 flex-1 items-center justify-center px-6 pt-10">
 						<LoadingCard
 							title="Analyzing Image"
 							description="Our AI is identifying your waste item and determining the best disposal method"
@@ -105,23 +102,18 @@ export default function ResultScreen() {
 						{result && !loading && !error && (
 							<View>
 								<View className="mb-6">
-									<Text className="text-2xl font-bold text-gray-900 mb-2">
-										{result.wasteType}
-									</Text>
+									<Text className="mb-2 text-2xl font-bold text-gray-900">{result.wasteType}</Text>
 									{result.confidence && (
 										<View className="flex-row items-center">
-											<View className="bg-green-100 rounded-full px-3 py-1 mr-2">
-												<Text className="text-green-800 font-semibold text-xs">
+											<View className="mr-2 rounded-full bg-green-100 px-3 py-1">
+												<Text className="text-xs font-semibold text-green-800">
 													{result.confidence}% match
 												</Text>
 											</View>
 										</View>
 									)}
 								</View>
-								<ActionButtons
-									onDiscard={handleDiscard}
-									onContinue={handleContinue}
-								/>
+								<ActionButtons onDiscard={handleDiscard} onContinue={handleContinue} />
 								<View
 									className={`${
 										result.binType === "recycling"
@@ -130,42 +122,27 @@ export default function ResultScreen() {
 												? "bg-green-500"
 												: result.binType === "donation"
 													? "bg-purple-500"
-													: result.binType ===
-														  "hazardous"
+													: result.binType === "hazardous"
 														? "bg-red-500"
 														: "bg-gray-500"
-									} rounded-2xl p-6 mb-6 shadow-sm`}
+									} mb-6 rounded-2xl p-6 shadow-sm`}
 								>
-									<View className="flex-row items-center mb-4">
-										<View className="bg-white/20 rounded-full p-3 mr-4">
-											<Ionicons
-												name={getBinIcon(
-													result.binType
-												)}
-												size={28}
-												color="white"
-											/>
+									<View className="mb-4 flex-row items-center">
+										<View className="mr-4 rounded-full bg-white/20 p-3">
+											<Ionicons name={getBinIcon(result.binType)} size={28} color="white" />
 										</View>
-										<Text className="text-white text-xl font-bold flex-1">
-											{result.binName}
-										</Text>
+										<Text className="flex-1 text-xl font-bold text-white">{result.binName}</Text>
 									</View>
-									<Text className="text-white text-base leading-6 font-medium">
+									<Text className="text-base font-medium leading-6 text-white">
 										{result.instructions}
 									</Text>
 								</View>
 							</View>
 						)}
-						{error && (
-							<ErrorCard
-								title="Analysis Failed"
-								message={error}
-								onRetry={handleRetry}
-							/>
-						)}
+						{error && <ErrorCard title="Analysis Failed" message={error} onRetry={handleRetry} />}
 					</View>
 				)}
 			</ScrollView>
-		</View>
+		</SafeAreaView>
 	);
 }
