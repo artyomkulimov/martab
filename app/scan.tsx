@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
+import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
 
 export default function ScanScreen() {
@@ -14,7 +14,7 @@ export default function ScanScreen() {
 	useEffect(() => {
 		if (permission && !permission.granted && permission.canAskAgain) {
 			requestPermission();
-		}
+		} 
 	}, [permission]);
 
 	const takePicture = async () => {

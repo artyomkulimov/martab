@@ -5,7 +5,44 @@ meta {
 }
 
 post {
-  url: 
-  body: none
-  auth: none
+  url: https://api.runpod.ai/v2/REDACTED_RUNPOD_ENDPOINT_ID/runsync
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: REDACTED_RUNPOD_API_KEY
+}
+
+body:json {
+  {
+      "input": {
+        "image": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPCdABmX/9k=",
+        "task": "<OD>",
+        "allowed_labels": [
+          "paper",
+          "cardboard",
+          "biological",
+          "metal",
+          "plastic",
+          "green-glass",
+          "brown-glass",
+          "white-glass",
+          "clothes",
+          "shoes",
+          "batteries",
+          "trash"
+        ],
+        "fallback_label": "other",
+        "dynamic_streams": true,
+        "stream_options": [
+          "recyclable",
+          "organic",
+          "hazardous",
+          "textile",
+          "general"
+        ],
+        "max_stream_classifications": 3
+      }
+    }
 }
