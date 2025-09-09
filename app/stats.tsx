@@ -21,7 +21,7 @@ import { openMaps } from "../utils/mapUtils";
 import { getBinIcon } from "../utils/binUtils";
 import { formatDate } from "../utils/dateUtils";
 import trashLocationService from "../services/trashLocationService";
-import { TrashLocation } from "../utils/locationUtils";
+import { TrashLocation, formatDistance } from "../utils/locationUtils";
 
 export default function StatsScreen() {
 	const [stats, setStats] = useState<ScanStats>({
@@ -84,7 +84,11 @@ export default function StatsScreen() {
 	const getRecyclingRate = () => {
 		if (stats.totalScans === 0) return 0;
 		return Math.round(
-			((stats.recycledItems + stats.compostItems + stats.donatedItems + stats.hazardousItems) / stats.totalScans) *
+			((stats.recycledItems +
+				stats.compostItems +
+				stats.donatedItems +
+				stats.hazardousItems) /
+				stats.totalScans) *
 				100
 		);
 	};
@@ -315,7 +319,11 @@ export default function StatsScreen() {
 												<View className="flex-row items-center mt-2">
 													<View className="bg-primary/10 rounded-full px-2 py-1 mr-2">
 														<Text className="text-primary text-xs font-semibold">
-															{location.distance}
+															{location.distance
+																? formatDistance(
+																		location.distance
+																	)
+																: "N/A"}
 														</Text>
 													</View>
 													<Text className="text-xs text-gray-600">
