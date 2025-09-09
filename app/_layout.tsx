@@ -61,6 +61,13 @@ export default function RootLayout() {
 						headerShown: false,
 					}}
 				/>
+				<Tabs.Screen
+					name="scan-detail"
+					options={{
+						href: null,
+						headerShown: false,
+					}}
+				/>
 			</Tabs>
 		</SafeAreaProvider>
 	);

@@ -1,56 +1,68 @@
 import React from "react";
 import { View, Text, ActivityIndicator, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 interface LoadingCardProps {
 	title: string;
 	description: string;
-	color?: string;
-	backgroundColor?: string;
 }
 
-export function LoadingCard({
-	title,
-	description,
-	color = "#0F766E",
-	backgroundColor = "bg-white",
-}: LoadingCardProps) {
+// TODO: NativeWind does not work for some weird reason here, feel like it has to do with the parent
+
+export function LoadingCard({ title, description }: LoadingCardProps) {
 	return (
 		<View style={styles.container}>
-			<ActivityIndicator size="large" color={color} />
-			<Text style={[styles.title, { color }]}>
-				{title}
-			</Text>
-			<Text style={styles.description}>
-				{description}
-			</Text>
+			<View style={styles.iconCircle}>
+				<Ionicons name="scan" size={28} color="#FFFFFF" />
+			</View>
+			<Text style={styles.title}>{title}</Text>
+			<Text style={styles.description}>{description}</Text>
+			<ActivityIndicator size="large" color="#0F766E" style={styles.spinner} />
+			<Text style={styles.progressText}>Processing...</Text>
 		</View>
 	);
 }
 
 const styles = StyleSheet.create({
 	container: {
-		backgroundColor: 'white',
-		borderRadius: 16,
-		padding: 32,
-		shadowColor: '#000',
-		shadowOffset: { width: 0, height: 4 },
-		shadowOpacity: 0.1,
-		shadowRadius: 8,
-		elevation: 8,
-		alignItems: 'center',
-		maxWidth: 300,
-		width: '100%',
+		flex: 1,
+		width: "100%",
+		alignItems: "center",
+		justifyContent: "center",
+		paddingHorizontal: 24,
+		backgroundColor: "transparent",
+	},
+	iconCircle: {
+		width: 64,
+		height: 64,
+		borderRadius: 32,
+		backgroundColor: "#0F766E",
+		alignItems: "center",
+		justifyContent: "center",
+		marginBottom: 16,
 	},
 	title: {
-		fontSize: 18,
-		fontWeight: 'bold',
-		marginTop: 16,
+		fontSize: 20,
+		fontWeight: "600",
+		color: "#111827",
+		textAlign: "center",
 		marginBottom: 8,
 	},
 	description: {
-		color: '#6B7280',
-		textAlign: 'center',
-		lineHeight: 20,
 		fontSize: 14,
+		lineHeight: 20,
+		textAlign: "center",
+		color: "#6B7280",
+		maxWidth: 480,
+		marginBottom: 16,
+	},
+	spinner: {
+		marginTop: 8,
+	},
+	progressText: {
+		fontSize: 12,
+		color: "#9CA3AF",
+		fontWeight: "500",
+		marginTop: 8,
 	},
 });

@@ -82,9 +82,30 @@ export default function ScanScreen() {
 			<SafeAreaView className="absolute bottom-0 left-0 right-0 top-0">
 				<View className="flex-1">
 					<View className="flex-1 items-center justify-center">
-						<View className="h-80 w-80 rounded-3xl border-2 border-white/50" />
+						<View className="relative h-80 w-80">
+							<View
+								className="absolute left-0 top-0 h-8 w-8 rounded-tl-2xl border-l-4 border-t-4"
+								style={{ borderColor: "#10B981" }}
+							/>
+							<View
+								className="absolute right-0 top-0 h-8 w-8 rounded-tr-2xl border-r-4 border-t-4"
+								style={{ borderColor: "#10B981" }}
+							/>
+							<View
+								className="absolute bottom-0 left-0 h-8 w-8 rounded-bl-2xl border-b-4 border-l-4"
+								style={{ borderColor: "#10B981" }}
+							/>
+							<View
+								className="absolute bottom-0 right-0 h-8 w-8 rounded-br-2xl border-b-4 border-r-4"
+								style={{ borderColor: "#10B981" }}
+							/>
+							<View
+								className="absolute inset-0 rounded-3xl"
+								style={{ backgroundColor: "rgba(255,255,255,0.03)" }}
+							/>
+						</View>
 						<Text className="mt-4 text-center text-sm text-white">
-							Position waste item within frame
+							Align the item within the frame
 						</Text>
 					</View>
 

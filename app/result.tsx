@@ -75,43 +75,34 @@ export default function ResultScreen() {
 
 	return (
 		<SafeAreaView className="flex-1 bg-white">
-			<View className="border-b border-gray-100 bg-white pb-2 pt-2">
-				<View className="flex-row items-center px-4">
-					<TouchableOpacity onPress={handleGoBack}>
-						<Ionicons name="arrow-back" size={24} color="#374151" />
+			<View className="border-b border-gray-100 bg-white pb-2">
+				<View className="flex-row items-center px-4 py-2">
+					<TouchableOpacity onPress={handleGoBack} className="rounded-full bg-gray-100 p-2">
+						<Ionicons name="arrow-back" size={22} color="#374151" />
 					</TouchableOpacity>
 				</View>
 			</View>
 
-			<ScrollView className="flex-1">
-				{imageUri && (
-					<View className="h-80 bg-gray-100">
-						<Image source={{ uri: imageUri }} className="h-full w-full" resizeMode="cover" />
-					</View>
-				)}
+			{imageUri && (
+				<View className="h-80 bg-gray-100">
+					<Image source={{ uri: imageUri }} className="h-full w-full" resizeMode="cover" />
+				</View>
+			)}
 
-				{loading ? (
-					<View className="min-h-96 flex-1 items-center justify-center px-6 pt-10">
-						<LoadingCard
-							title="Analyzing Image"
-							description="Our AI is identifying your waste item and determining the best disposal method"
-						/>
-					</View>
-				) : (
+			{loading ? (
+				<View className="flex-1">
+					<LoadingCard
+						title="Analyzing Image"
+						description="Our AI is identifying your waste item and determining the best disposal method"
+					/>
+				</View>
+			) : (
+				<ScrollView className="flex-1">
 					<View className="p-6">
 						{result && !loading && !error && (
 							<View>
 								<View className="mb-6">
 									<Text className="mb-2 text-2xl font-bold text-gray-900">{result.wasteType}</Text>
-									{result.confidence && (
-										<View className="flex-row items-center">
-											<View className="mr-2 rounded-full bg-green-100 px-3 py-1">
-												<Text className="text-xs font-semibold text-green-800">
-													{result.confidence}% match
-												</Text>
-											</View>
-										</View>
-									)}
 								</View>
 								<ActionButtons onDiscard={handleDiscard} onContinue={handleContinue} />
 								<View
@@ -125,7 +116,8 @@ export default function ResultScreen() {
 													: result.binType === "hazardous"
 														? "bg-red-500"
 														: "bg-gray-500"
-									} mb-6 rounded-2xl p-6 shadow-sm`}
+									}
+									 mb-6 rounded-2xl p-6 shadow-sm`}
 								>
 									<View className="mb-4 flex-row items-center">
 										<View className="mr-4 rounded-full bg-white/20 p-3">
@@ -141,8 +133,8 @@ export default function ResultScreen() {
 						)}
 						{error && <ErrorCard title="Analysis Failed" message={error} onRetry={handleRetry} />}
 					</View>
-				)}
-			</ScrollView>
+				</ScrollView>
+			)}
 		</SafeAreaView>
 	);
 }

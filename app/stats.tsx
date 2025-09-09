@@ -14,7 +14,7 @@ import { openMaps } from "../utils/mapUtils";
 import { getBinIcon } from "../utils/binUtils";
 import { formatDate } from "../utils/dateUtils";
 import trashLocationService from "../services/trashLocationService";
-import { TrashLocation } from "../utils/locationUtils";
+import { TrashLocation, formatDistance } from "../utils/locationUtils";
 
 export default function StatsScreen() {
 	const [stats, setStats] = useState<ScanStats>({
@@ -48,7 +48,10 @@ export default function StatsScreen() {
 		setLoadingLocations(true);
 		try {
 			const locations = await trashLocationService.getNearestLocations(4);
-			setNearbyLocations(locations);
+			const sorted = [...locations].sort(
+				(a, b) => (a.distance ?? Number.MAX_SAFE_INTEGER) - (b.distance ?? Number.MAX_SAFE_INTEGER),
+			);
+			setNearbyLocations(sorted);
 		} catch (error) {
 			console.error("Error loading nearby locations:", error);
 		} finally {
@@ -83,32 +86,48 @@ export default function StatsScreen() {
 		);
 	};
 
+	const responsibleCount =
+		stats.recycledItems + stats.compostItems + stats.donatedItems + stats.hazardousItems;
+
 	return (
 		<SafeAreaView className="flex-1 bg-white">
-			<ScrollView className="flex-1 px-6">
-				<View className="mb-8">
+			<ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 24 }}>
+				<View className="px-6">
+					<View className="mb-6 mt-2">
+						<Text className="text-xs text-gray-500">Your recycling summary</Text>
+						<Text className="text-2xl font-bold text-gray-900">Statistics</Text>
+					</View>
+
 					{stats.totalScans > 0 ? (
 						<View>
-							<View className="mb-6 rounded-xl bg-primary/5 p-6">
-								<Text className="mb-4 text-lg font-bold text-gray-900">Overall Impact</Text>
-								<View className="mb-4 flex-row justify-between">
-									<View className="flex-1 items-center">
-										<Text className="mb-1 text-2xl font-bold text-primary">{stats.totalScans}</Text>
-										<Text className="text-center text-sm text-gray-600">Total Scans</Text>
-									</View>
-									<View className="flex-1 items-center">
-										<Text className="mb-1 text-2xl font-bold text-green-600">
+							<View className="mb-6 rounded-2xl border border-primary/20 bg-primary/5 p-6">
+								<Text className="mb-2 text-lg font-bold text-gray-900">Overall Impact</Text>
+								<View className="flex flex-col space-y-4">
+									<View>
+										<Text className="text-xs text-gray-500">Recycling Rate</Text>
+										<Text className="mt-1 text-4xl font-black text-primary">
 											{getRecyclingRate()}%
 										</Text>
-										<Text className="text-center text-sm text-gray-600">Recycling Rate</Text>
+									</View>
+									<View>
+										<Text className="text-xs text-gray-500">Total Scans</Text>
+										<Text className="mt-1 text-2xl font-extrabold text-gray-900">
+											{stats.totalScans}
+										</Text>
+									</View>
+									<View>
+										<Text className="text-xs text-gray-500">Kept from Trash</Text>
+										<Text className="text-2xl font-extrabold" style={{ color: "#10B981" }}>
+											{responsibleCount}
+										</Text>
 									</View>
 								</View>
 							</View>
 
 							<View className="mb-6">
 								<Text className="mb-4 text-lg font-bold text-gray-900">Category Breakdown</Text>
-								<View className="flex-row gap-3">
-									<View className="flex-1 rounded-xl bg-green-50 p-4">
+								<View className="flex-row flex-wrap justify-between gap-y-3">
+									<View className="w-[48%] rounded-xl bg-green-50 p-4">
 										<View className="mb-2 items-center">
 											<Ionicons name="sync" size={20} color="#10B981" />
 											<Text className="mt-1 text-center text-xs font-semibold text-gray-900">
@@ -119,7 +138,7 @@ export default function StatsScreen() {
 											{stats.recycledItems}
 										</Text>
 									</View>
-									<View className="flex-1 rounded-xl bg-amber-50 p-4">
+									<View className="w-[48%] rounded-xl bg-amber-50 p-4">
 										<View className="mb-2 items-center">
 											<Ionicons name="leaf" size={20} color="#D97706" />
 											<Text className="mt-1 text-center text-xs font-semibold text-gray-900">
@@ -130,7 +149,29 @@ export default function StatsScreen() {
 											{stats.compostItems}
 										</Text>
 									</View>
-									<View className="flex-1 rounded-xl bg-gray-50 p-4">
+									<View className="w-[48%] rounded-xl bg-purple-50 p-4">
+										<View className="mb-2 items-center">
+											<Ionicons name="heart" size={20} color="#7C3AED" />
+											<Text className="mt-1 text-center text-xs font-semibold text-gray-900">
+												Donation
+											</Text>
+										</View>
+										<Text className="text-center text-xl font-bold" style={{ color: "#7C3AED" }}>
+											{stats.donatedItems}
+										</Text>
+									</View>
+									<View className="w-[48%] rounded-xl bg-red-50 p-4">
+										<View className="mb-2 items-center">
+											<Ionicons name="warning" size={20} color="#EF4444" />
+											<Text className="mt-1 text-center text-xs font-semibold text-gray-900">
+												Hazardous
+											</Text>
+										</View>
+										<Text className="text-center text-xl font-bold" style={{ color: "#EF4444" }}>
+											{stats.hazardousItems}
+										</Text>
+									</View>
+									<View className="w-full rounded-xl bg-gray-50 p-4">
 										<View className="mb-2 items-center">
 											<Ionicons name="trash-bin" size={20} color="#6B7280" />
 											<Text className="mt-1 text-center text-xs font-semibold text-gray-900">
@@ -154,6 +195,10 @@ export default function StatsScreen() {
 													return "#10B981";
 												case "compost":
 													return "#D97706";
+												case "donation":
+													return "#7C3AED";
+												case "hazardous":
+													return "#EF4444";
 												default:
 													return "#6B7280";
 											}
@@ -220,6 +265,11 @@ export default function StatsScreen() {
 													<View className="flex-1">
 														<Text className="font-semibold text-gray-900">{loc.facilityName}</Text>
 														<Text className="text-xs text-gray-600">{loc.address}</Text>
+														{typeof loc.distance === "number" && (
+															<Text className="text-[11px] text-gray-500">
+																{formatDistance(loc.distance)} away
+															</Text>
+														)}
 													</View>
 													<TouchableOpacity
 														onPress={() => openMaps(loc.address)}
@@ -233,6 +283,7 @@ export default function StatsScreen() {
 									</View>
 								)}
 							</View>
+
 							<View className="mb-10 mt-8">
 								<TouchableOpacity
 									onPress={handleClearData}

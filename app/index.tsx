@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView, Image, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter, useFocusEffect } from "expo-router";
-import { getStoredStats, ScanStats } from "../utils/storage";
+import { getStoredStats, ScanStats, getScanResults, ScanResult } from "../utils/storage";
 import { IconButton } from "../components";
 
 export default function HomeScreen() {
@@ -16,108 +16,158 @@ export default function HomeScreen() {
 		hazardousItems: 0,
 		trashItems: 0,
 	});
+	const [recent, setRecent] = useState<ScanResult[]>([]);
 
 	useEffect(() => {
-		loadStats();
+		loadData();
 	}, []);
 
 	useFocusEffect(
 		React.useCallback(() => {
-			loadStats();
-		}, [])
+			loadData();
+		}, []),
 	);
 
-	const loadStats = async () => {
+	const loadData = async () => {
 		const storedStats = await getStoredStats();
+		const scans = await getScanResults();
 		setStats(storedStats);
+		setRecent(scans.slice(0, 6));
+	};
+
+	const getRecyclingRate = () => {
+		if (stats.totalScans === 0) return 0;
+		return Math.round(
+			((stats.recycledItems + stats.compostItems + stats.donatedItems + stats.hazardousItems) /
+				stats.totalScans) *
+				100,
+		);
 	};
 
 	return (
 		<SafeAreaView className="flex-1 bg-white">
-			<ScrollView className="flex-1 px-6">
-				<View className="mt-8 mb-8">
-					<View className="items-center mb-8">
-						<View className="bg-primary/10 rounded-full p-5 mb-3">
-							<Ionicons name="leaf" size={40} color="#0F766E" />
+			<ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 32 }}>
+				<View className="px-6 pb-2 pt-4">
+					<View className="mb-4 flex-row items-center justify-between">
+						<View>
+							<Text className="text-xs text-gray-500">Welcome back</Text>
+							<Text className="text-2xl font-bold text-gray-900">Tarteeb</Text>
 						</View>
-						<Text className="text-2xl font-bold text-gray-900 text-center mb-2">
-							Tarteeb
-						</Text>
-						<Text className="text-base text-gray-600 text-center">
-							Sort your waste with AI
-						</Text>
+						<TouchableOpacity
+							onPress={() => router.push("/stats")}
+							className="rounded-full bg-gray-100 px-3 py-2"
+						>
+							<Text className="text-xs font-semibold text-gray-700">{stats.totalScans} scans</Text>
+						</TouchableOpacity>
 					</View>
 
-					<IconButton
-						onPress={() => router.push("/scan")}
-						icon="camera"
-						title="Start Scanning"
-						className="bg-primary rounded-2xl px-8 py-6 shadow-sm mb-8"
-					/>
+					<View className="mb-6 overflow-hidden rounded-2xl border border-primary/20 bg-primary/10 p-5">
+						<View className="mb-4 flex-row items-center">
+							<View className="mr-3 rounded-xl bg-primary p-3">
+								<Ionicons name="scan" size={22} color="white" />
+							</View>
+							<View className="flex-1">
+								<Text className="font-semibold text-gray-900">Scan and classify waste</Text>
+								<Text className="text-xs text-gray-600">Get instant guidance and save results</Text>
+							</View>
+						</View>
+						<IconButton
+							onPress={() => router.push("/scan")}
+							icon="camera"
+							title="Start Scanning"
+							className="rounded-xl bg-primary py-4"
+							iconSize={20}
+						/>
+					</View>
 
-					{stats.totalScans > 0 && (
-						<View>
-							<Text className="text-lg font-bold text-gray-900 my-4">
-								Your Impact
-							</Text>
-
-							<View className="bg-gray-50 rounded-xl p-6 mb-4">
-								<View className="flex-row items-center justify-between mb-4">
-									<View className="flex-row items-center">
-										<View className="bg-primary/10 rounded-full p-2 mr-3">
-											<Ionicons
-												name="scan"
-												size={20}
-												color="#0F766E"
-											/>
-										</View>
-										<Text className="text-gray-600">
-											Total Scans
-										</Text>
-									</View>
+					<View className="mb-6">
+						<Text className="mb-3 text-lg font-bold text-gray-900">Your Impact</Text>
+						<View className="rounded-2xl bg-gray-50 p-5">
+							<View className="mb-4 flex-row gap-3">
+								<View className="flex-1 items-center rounded-xl border border-gray-100 bg-white p-3">
+									<Text className="mb-1 text-[10px] text-gray-500">Total</Text>
+									<Text className="text-xl font-bold text-primary">{stats.totalScans}</Text>
 								</View>
-
-								<View className="flex-row justify-between">
-									<View className="flex-1 items-center">
-										<Text className="text-lg font-bold text-green-600 mb-1">
+								<View className="flex-1 items-center rounded-xl border border-gray-100 bg-white p-3">
+									<Text className="mb-1 text-[10px] text-gray-500">Recycling rate</Text>
+									<Text className="text-xl font-bold text-green-600">{getRecyclingRate()}%</Text>
+								</View>
+								<View className="flex-1 items-center rounded-xl border border-gray-100 bg-white p-3">
+									<Text className="mb-1 text-[10px] text-gray-500">Compost</Text>
+									<Text className="text-xl font-bold text-amber-600">{stats.compostItems}</Text>
+								</View>
+							</View>
+							<View className="space-y-3">
+								<View>
+									<View className="mb-1 flex-row justify-between">
+										<Text className="text-xs text-gray-600">Recycled</Text>
+										<Text className="text-xs font-semibold text-green-700">
 											{stats.recycledItems}
 										</Text>
-										<Text className="text-xs text-gray-600 text-center">
-											Recycled
-										</Text>
 									</View>
-									<View className="flex-1 items-center">
-										<Text className="text-lg font-bold text-amber-600 mb-1">
-											{stats.compostItems}
-										</Text>
-										<Text className="text-xs text-gray-600 text-center">
-											Composted
-										</Text>
+									<View className="h-2 overflow-hidden rounded-full bg-green-100">
+										<View
+											style={{
+												width: `${stats.totalScans ? (stats.recycledItems / stats.totalScans) * 100 : 0}%`,
+											}}
+											className="h-2 bg-green-500"
+										/>
 									</View>
-									<View className="flex-1 items-center">
-										<Text className="text-lg font-bold text-gray-600 mb-1">
-											{stats.trashItems}
-										</Text>
-										<Text className="text-xs text-gray-600 text-center">
-											Trash
-										</Text>
+								</View>
+								<View>
+									<View className="mb-1 flex-row justify-between">
+										<Text className="text-xs text-gray-600">Trash</Text>
+										<Text className="text-xs font-semibold text-gray-700">{stats.trashItems}</Text>
+									</View>
+									<View className="h-2 overflow-hidden rounded-full bg-gray-200">
+										<View
+											style={{
+												width: `${stats.totalScans ? (stats.trashItems / stats.totalScans) * 100 : 0}%`,
+											}}
+											className="h-2 bg-gray-500"
+										/>
 									</View>
 								</View>
 							</View>
 						</View>
-					)}
+					</View>
 
-					{stats.totalScans === 0 && (
-						<View className="bg-gray-50 rounded-xl p-6 items-center">
-							<Ionicons
-								name="scan-circle-outline"
-								size={48}
-								color="#9CA3AF"
-							/>
-							<Text className="text-gray-600 mt-3 text-center">
-								Start scanning to track your environmental
-								impact
-							</Text>
+					{recent.length > 0 && (
+						<View className="mb-6">
+							<View className="px-6">
+								<Text className="mb-3 text-lg font-bold text-gray-900">Recent Scans</Text>
+							</View>
+							<ScrollView horizontal showsHorizontalScrollIndicator={false} className="pl-6">
+								{recent.map((item) => (
+									<TouchableOpacity
+										key={item.id}
+										onPress={() =>
+											router.push({ pathname: "/scan-detail", params: { id: item.id } })
+										}
+										className="mr-3"
+									>
+										<View className="h-28 w-40 overflow-hidden rounded-xl bg-gray-100">
+											{item.imageUri ? (
+												<Image
+													source={{ uri: item.imageUri }}
+													className="h-full w-full"
+													resizeMode="cover"
+												/>
+											) : (
+												<View className="h-full w-full items-center justify-center">
+													<Ionicons name="image" size={20} color="#6B7280" />
+												</View>
+											)}
+										</View>
+										<View className="mt-2">
+											<Text className="text-xs font-semibold text-gray-700" numberOfLines={1}>
+												{item.wasteType}
+											</Text>
+											<Text className="text-[10px] text-gray-500">{item.binName}</Text>
+										</View>
+									</TouchableOpacity>
+								))}
+							</ScrollView>
 						</View>
 					)}
 				</View>
