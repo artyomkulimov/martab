@@ -1,0 +1,81 @@
+{
+	"common": {
+		"appName": "तर्तीब"
+	},
+	"tabs": {
+		"home": "होम",
+		"scan": "स्कैन",
+		"stats": "आँकड़े"
+	},
+	"home": {
+		"welcomeBack": "वापसी पर स्वागत है",
+		"scansLabel": "स्कैन",
+		"ctaTitle": "कचरे को स्कैन और वर्गीकृत करें",
+		"ctaSubtitle": "तुरंत मार्गदर्शन पाएं और परिणाम सहेजें",
+		"startScanning": "स्कैनिंग शुरू करें",
+		"impact": "आपका प्रभाव",
+		"total": "कुल",
+		"recycled": "रीसाइकल",
+		"compost": "कम्पोस्ट",
+		"trash": "कचरा",
+		"recentScans": "हाल के स्कैन"
+	},
+	"scan": {
+		"errorTitle": "त्रुटि",
+		"errorCapture": "छवि कैप्चर करने में विफल",
+		"loading": "कैमरा लोड हो रहा है...",
+		"accessRequired": "कैमरा एक्सेस आवश्यक है",
+		"allowCamera": "कैमरा अनुमति दें",
+		"align": "वस्तु को फ्रेम के भीतर रखें",
+		"tapToScan": "स्कैन करने के लिए टैप करें"
+	},
+	"result": {
+		"analyzingTitle": "छवि का विश्लेषण किया जा रहा है",
+		"analyzingDescription": "हमारा AI वस्तु की पहचान कर सर्वोत्तम निपटान तरीका तय कर रहा है",
+		"matchSuffix": "मिलान",
+		"analysisFailed": "विश्लेषण विफल",
+		"failedToAnalyze": "छवि का विश्लेषण नहीं हो सका",
+		"wentWrong": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+	},
+	"action": {
+		"discard": "रद्द करें",
+		"continue": "जारी रखें"
+	},
+	"components": {
+		"loading": {
+			"processing": "प्रोसेसिंग..."
+		},
+		"error": {
+			"retry": "फिर से कोशिश करें"
+		}
+	},
+	"stats": {
+		"summaryTag": "आपका रीसाइक्लिंग सारांश",
+		"title": "आँकड़े",
+		"overallImpact": "कुल प्रभाव",
+		"recyclingRate": "रीसाइक्लिंग दर",
+		"totalScans": "कुल स्कैन",
+		"keptFromTrash": "कचरे से बचाया",
+		"categoryBreakdown": "श्रेणी विवरण",
+		"categories": {
+			"recycled": "रीसाइकल",
+			"compost": "कम्पोस्ट",
+			"donation": "दान",
+			"hazardous": "खतरनाक",
+			"trash": "कचरा"
+		},
+		"recentScans": "हाल के स्कैन",
+		"nearbyLocations": "नजदीकी रीसाइक्लिंग स्थान",
+		"loadingLocations": "स्थान लोड हो रहे हैं...",
+		"away": "दूर",
+		"openInMaps": "मानचित्र में खोलें",
+		"clearAllData": "सभी डेटा साफ़ करें",
+		"clearAllDataConfirm": "यह आपके सभी स्कैन इतिहास और आँकड़े स्थायी रूप से हटा देगा। इसे वापस नहीं किया जा सकता।",
+		"cancel": "रद्द",
+		"clear": "साफ़ करें",
+		"emptyPrompt": "अपनी आँकड़े देखने के लिए स्कैनिंग शुरू करें"
+	},
+	"scanDetail": {
+		"notFound": "स्कैन नहीं मिला"
+	}
+}

@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, ActivityIndicator, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
 
 interface LoadingCardProps {
 	title: string;
@@ -10,6 +11,7 @@ interface LoadingCardProps {
 // TODO: NativeWind does not work for some weird reason here, feel like it has to do with the parent
 
 export function LoadingCard({ title, description }: LoadingCardProps) {
+	const { t } = useTranslation();
 	return (
 		<View style={styles.container}>
 			<View style={styles.iconCircle}>
@@ -18,7 +20,7 @@ export function LoadingCard({ title, description }: LoadingCardProps) {
 			<Text style={styles.title}>{title}</Text>
 			<Text style={styles.description}>{description}</Text>
 			<ActivityIndicator size="large" color="#0F766E" style={styles.spinner} />
-			<Text style={styles.progressText}>Processing...</Text>
+			<Text style={styles.progressText}>{t("components.loading.processing")}</Text>
 		</View>
 	);
 }

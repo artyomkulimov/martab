@@ -6,11 +6,13 @@ import { getScanResults, ScanResult } from "../utils/storage";
 import { Ionicons } from "@expo/vector-icons";
 import { getBinIcon } from "../utils/binUtils";
 import { formatDate } from "../utils/dateUtils";
+import { useTranslation } from "react-i18next";
 
 export default function ScanDetailScreen() {
 	const { id } = useLocalSearchParams<{ id: string }>();
 	const router = useRouter();
 	const [scan, setScan] = useState<ScanResult | null>(null);
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		load();
@@ -74,7 +76,7 @@ export default function ScanDetailScreen() {
 					</View>
 				) : (
 					<View className="flex-1 items-center justify-center p-6">
-						<Text className="text-gray-600">Scan not found</Text>
+						<Text className="text-gray-600">{t("scanDetail.notFound")}</Text>
 					</View>
 				)}
 			</ScrollView>

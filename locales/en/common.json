@@ -1,0 +1,81 @@
+{
+	"common": {
+		"appName": "Tarteeb"
+	},
+	"tabs": {
+		"home": "Home",
+		"scan": "Scan",
+		"stats": "Statistics"
+	},
+	"home": {
+		"welcomeBack": "Welcome back",
+		"scansLabel": "scans",
+		"ctaTitle": "Scan and classify waste",
+		"ctaSubtitle": "Get instant guidance and save results",
+		"startScanning": "Start Scanning",
+		"impact": "Your Impact",
+		"total": "Total",
+		"recycled": "Recycled",
+		"compost": "Compost",
+		"trash": "Trash",
+		"recentScans": "Recent Scans"
+	},
+	"scan": {
+		"errorTitle": "Error",
+		"errorCapture": "Failed to capture image",
+		"loading": "Loading camera...",
+		"accessRequired": "Camera access required",
+		"allowCamera": "Allow Camera",
+		"align": "Align the item within the frame",
+		"tapToScan": "Tap to scan"
+	},
+	"result": {
+		"analyzingTitle": "Analyzing Image",
+		"analyzingDescription": "Our AI is identifying your waste item and determining the best disposal method",
+		"matchSuffix": "match",
+		"analysisFailed": "Analysis Failed",
+		"failedToAnalyze": "Failed to analyze image",
+		"wentWrong": "Something went wrong. Please try again."
+	},
+	"action": {
+		"discard": "Discard",
+		"continue": "Continue"
+	},
+	"components": {
+		"loading": {
+			"processing": "Processing..."
+		},
+		"error": {
+			"retry": "Try Again"
+		}
+	},
+	"stats": {
+		"summaryTag": "Your recycling summary",
+		"title": "Statistics",
+		"overallImpact": "Overall Impact",
+		"recyclingRate": "Recycling Rate",
+		"totalScans": "Total Scans",
+		"keptFromTrash": "Kept from Trash",
+		"categoryBreakdown": "Category Breakdown",
+		"categories": {
+			"recycled": "Recycled",
+			"compost": "Compost",
+			"donation": "Donation",
+			"hazardous": "Hazardous",
+			"trash": "Trash"
+		},
+		"recentScans": "Recent Scans",
+		"nearbyLocations": "Nearby Recycling Locations",
+		"loadingLocations": "Loading locations...",
+		"away": "away",
+		"openInMaps": "Open in Maps",
+		"clearAllData": "Clear All Data",
+		"clearAllDataConfirm": "This will permanently delete all your scan history and statistics. This action cannot be undone.",
+		"cancel": "Cancel",
+		"clear": "Clear",
+		"emptyPrompt": "Start scanning to see your statistics here"
+	},
+	"scanDetail": {
+		"notFound": "Scan not found"
+	}
+}

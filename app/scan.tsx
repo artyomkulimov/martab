@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter, useFocusEffect } from "expo-router";
+import { useTranslation } from "react-i18next";
 
 export default function ScanScreen() {
 	const [permission, requestPermission] = useCameraPermissions();
@@ -12,6 +13,7 @@ export default function ScanScreen() {
 	const [isFocused, setIsFocused] = useState(false);
 	const cameraRef = useRef<CameraView>(null);
 	const router = useRouter();
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		if (permission && !permission.granted && permission.canAskAgain) {
@@ -23,7 +25,7 @@ export default function ScanScreen() {
 		React.useCallback(() => {
 			setIsFocused(true);
 			return () => setIsFocused(false);
-		}, [])
+		}, []),
 	);
 
 	const takePicture = async () => {
@@ -43,7 +45,7 @@ export default function ScanScreen() {
 				});
 			}
 		} catch (error) {
-			Alert.alert("Error", "Failed to capture image");
+			Alert.alert(t("scan.errorTitle"), t("scan.errorCapture"));
 		} finally {
 			setIsProcessing(false);
 		}
@@ -52,28 +54,18 @@ export default function ScanScreen() {
 	if (!permission) {
 		return (
 			<SafeAreaView className="flex-1 items-center justify-center bg-black">
-				<Text className="text-white">Loading camera...</Text>
+				<Text className="text-white">{t("scan.loading")}</Text>
 			</SafeAreaView>
 		);
 	}
 
 	if (!permission.granted) {
 		return (
-			<SafeAreaView
-				className="flex-1 items-center justify-center bg-black px-6"
-				edges={["top"]}
-			>
+			<SafeAreaView className="flex-1 items-center justify-center bg-black px-6" edges={["top"]}>
 				<Ionicons name="camera-outline" size={64} color="white" />
-				<Text className="mb-6 mt-4 text-center text-lg text-white">
-					Camera access required
-				</Text>
-				<TouchableOpacity
-					onPress={requestPermission}
-					className="rounded-full bg-primary px-8 py-3"
-				>
-					<Text className="font-semibold text-white">
-						Allow Camera
-					</Text>
+				<Text className="mb-6 mt-4 text-center text-lg text-white">{t("scan.accessRequired")}</Text>
+				<TouchableOpacity onPress={requestPermission} className="rounded-full bg-primary px-8 py-3">
+					<Text className="font-semibold text-white">{t("scan.allowCamera")}</Text>
 				</TouchableOpacity>
 			</SafeAreaView>
 		);
@@ -116,9 +108,7 @@ export default function ScanScreen() {
 								}}
 							/>
 						</View>
-						<Text className="mt-4 text-center text-sm text-white">
-							Align the item within the frame
-						</Text>
+						<Text className="mt-4 text-center text-sm text-white">{t("scan.align")}</Text>
 					</View>
 
 					<View className="absolute right-4 top-4">
@@ -126,11 +116,7 @@ export default function ScanScreen() {
 							onPress={() => setTorchOn((v) => !v)}
 							className="rounded-full bg-white/20 p-3"
 						>
-							<Ionicons
-								name={torchOn ? "flash" : "flash-off"}
-								size={22}
-								color="white"
-							/>
+							<Ionicons name={torchOn ? "flash" : "flash-off"} size={22} color="white" />
 						</TouchableOpacity>
 					</View>
 
@@ -144,16 +130,12 @@ export default function ScanScreen() {
 								{isProcessing ? (
 									<Text className="text-white">...</Text>
 								) : (
-									<Ionicons
-										name="scan"
-										size={30}
-										color="white"
-									/>
+									<Ionicons name="scan" size={30} color="white" />
 								)}
 							</View>
 						</TouchableOpacity>
 						<Text className="mt-2 text-xs uppercase tracking-wide text-white">
-							Tap to scan
+							{t("scan.tapToScan")}
 						</Text>
 					</View>
 				</View>

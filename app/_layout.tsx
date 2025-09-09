@@ -1,10 +1,17 @@
 import { Tabs } from "expo-router";
-import React from "react";
+import React, { useEffect } from "react";
 import { Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import "../src/i18n";
+import { useTranslation } from "react-i18next";
+import { initLanguage } from "../src/i18n";
 
 export default function RootLayout() {
+	const { t } = useTranslation();
+	useEffect(() => {
+		initLanguage();
+	}, []);
 	return (
 		<SafeAreaProvider>
 			<Tabs
@@ -31,7 +38,7 @@ export default function RootLayout() {
 				<Tabs.Screen
 					name="index"
 					options={{
-						title: "Home",
+						title: t("tabs.home"),
 						headerShown: false,
 						tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
 					}}
@@ -39,7 +46,7 @@ export default function RootLayout() {
 				<Tabs.Screen
 					name="scan"
 					options={{
-						title: "Scan",
+						title: t("tabs.scan"),
 						headerShown: false,
 						tabBarIcon: ({ color, size }) => <Ionicons name="camera" size={size} color={color} />,
 					}}
@@ -47,7 +54,7 @@ export default function RootLayout() {
 				<Tabs.Screen
 					name="stats"
 					options={{
-						title: "Statistics",
+						title: t("tabs.stats"),
 						headerShown: false,
 						tabBarIcon: ({ color, size }) => (
 							<Ionicons name="bar-chart" size={size} color={color} />

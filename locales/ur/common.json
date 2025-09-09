@@ -1,0 +1,81 @@
+{
+	"common": {
+		"appName": "ترتیب"
+	},
+	"tabs": {
+		"home": "ہوم",
+		"scan": "اسکین",
+		"stats": "اعداد و شمار"
+	},
+	"home": {
+		"welcomeBack": "واپس آنے پر خوش آمدید",
+		"scansLabel": "اسکین",
+		"ctaTitle": "کچرے کو اسکین کریں اور درجہ بندی کریں",
+		"ctaSubtitle": "فوری رہنمائی حاصل کریں اور نتائج محفوظ کریں",
+		"startScanning": "اسکیننگ شروع کریں",
+		"impact": "آپ کا اثر",
+		"total": "کل",
+		"recycled": "ری سائیکل",
+		"compost": "کمپوسٹ",
+		"trash": "کچرا",
+		"recentScans": "حالیہ اسکینز"
+	},
+	"scan": {
+		"errorTitle": "خرابی",
+		"errorCapture": "تصویر لینے میں ناکامی",
+		"loading": "کیمرہ لوڈ ہو رہا ہے...",
+		"accessRequired": "کیمرہ تک رسائی درکار ہے",
+		"allowCamera": "کیمرہ کی اجازت دیں",
+		"align": "شے کو فریم کے اندر رکھیں",
+		"tapToScan": "اسکین کرنے کے لیے ٹیپ کریں"
+	},
+	"result": {
+		"analyzingTitle": "تصویر کا تجزیہ کیا جا رہا ہے",
+		"analyzingDescription": "ہمارا AI چیز کی شناخت کر کے بہترین طریقہ کار تجویز کر رہا ہے",
+		"matchSuffix": "موافقت",
+		"analysisFailed": "تجزیہ ناکام",
+		"failedToAnalyze": "تصویر کا تجزیہ نہیں ہو سکا",
+		"wentWrong": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔"
+	},
+	"action": {
+		"discard": "نظر انداز",
+		"continue": "جاری رکھیں"
+	},
+	"components": {
+		"loading": {
+			"processing": "پروسیسنگ..."
+		},
+		"error": {
+			"retry": "دوبارہ کوشش کریں"
+		}
+	},
+	"stats": {
+		"summaryTag": "آپ کی ریسائکلنگ کا خلاصہ",
+		"title": "اعداد و شمار",
+		"overallImpact": "مجموعی اثر",
+		"recyclingRate": "ری سائکلنگ کی شرح",
+		"totalScans": "کل اسکینز",
+		"keptFromTrash": "کچرے سے بچایا",
+		"categoryBreakdown": "زمرہ بندی",
+		"categories": {
+			"recycled": "ری سائیکل",
+			"compost": "کمپوسٹ",
+			"donation": "عطیہ",
+			"hazardous": "خطرناک",
+			"trash": "کچرا"
+		},
+		"recentScans": "حالیہ اسکینز",
+		"nearbyLocations": "قریب ترین ریسائکلنگ مقامات",
+		"loadingLocations": "مقامات لوڈ ہو رہے ہیں...",
+		"away": "دور",
+		"openInMaps": "نقشے میں کھولیں",
+		"clearAllData": "تمام ڈیٹا صاف کریں",
+		"clearAllDataConfirm": "یہ آپ کی تمام اسکین ہسٹری اور اعدادوشمار مستقل طور پر حذف کر دے گا۔ اسے واپس نہیں کیا جا سکتا۔",
+		"cancel": "منسوخ",
+		"clear": "صاف کریں",
+		"emptyPrompt": "اپنے اعدادوشمار دیکھنے کے لیے اسکیننگ شروع کریں"
+	},
+	"scanDetail": {
+		"notFound": "اسکین نہیں ملا"
+	}
+}

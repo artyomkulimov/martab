@@ -1,0 +1,81 @@
+{
+	"common": {
+		"appName": "ترتيب"
+	},
+	"tabs": {
+		"home": "الرئيسية",
+		"scan": "فحص",
+		"stats": "الإحصائيات"
+	},
+	"home": {
+		"welcomeBack": "مرحباً بعودتك",
+		"scansLabel": "عملية",
+		"ctaTitle": "فحص وتصنيف النفايات",
+		"ctaSubtitle": "احصل على إرشادات فورية واحفظ النتائج",
+		"startScanning": "ابدأ الفحص",
+		"impact": "تأثيرك",
+		"total": "الإجمالي",
+		"recycled": "أُعيد تدويرها",
+		"compost": "سماد",
+		"trash": "نفايات",
+		"recentScans": "عمليات الفحص الأخيرة"
+	},
+	"scan": {
+		"errorTitle": "خطأ",
+		"errorCapture": "فشل التقاط الصورة",
+		"loading": "جارٍ تحميل الكاميرا...",
+		"accessRequired": "يلزم الوصول إلى الكاميرا",
+		"allowCamera": "السماح للكاميرا",
+		"align": "ضع العنصر داخل الإطار",
+		"tapToScan": "اضغط للفحص"
+	},
+	"result": {
+		"analyzingTitle": "جارٍ تحليل الصورة",
+		"analyzingDescription": "نقوم بالتعرّف على نوع النفايات وتحديد أفضل طريقة للتخلص منها",
+		"matchSuffix": "تطابق",
+		"analysisFailed": "فشل التحليل",
+		"failedToAnalyze": "تعذر تحليل الصورة",
+		"wentWrong": "حدث خطأ ما. الرجاء المحاولة مرة أخرى."
+	},
+	"action": {
+		"discard": "تجاهل",
+		"continue": "متابعة"
+	},
+	"components": {
+		"loading": {
+			"processing": "جارٍ المعالجة..."
+		},
+		"error": {
+			"retry": "أعد المحاولة"
+		}
+	},
+	"stats": {
+		"summaryTag": "ملخص إعادة التدوير",
+		"title": "الإحصائيات",
+		"overallImpact": "الأثر العام",
+		"recyclingRate": "معدل إعادة التدوير",
+		"totalScans": "إجمالي الفحوصات",
+		"keptFromTrash": "أُبعدت عن النفايات",
+		"categoryBreakdown": "تفصيل الفئات",
+		"categories": {
+			"recycled": "أُعيد تدويرها",
+			"compost": "سماد",
+			"donation": "تبرع",
+			"hazardous": "خطِر",
+			"trash": "نفايات"
+		},
+		"recentScans": "عمليات الفحص الأخيرة",
+		"nearbyLocations": "أقرب مواقع إعادة التدوير",
+		"loadingLocations": "جارٍ تحميل المواقع...",
+		"away": "بعيد",
+		"openInMaps": "افتح في الخرائط",
+		"clearAllData": "مسح كل البيانات",
+		"clearAllDataConfirm": "سيتم حذف كل سجل الفحوصات والإحصائيات نهائياً ولا يمكن التراجع عن ذلك.",
+		"cancel": "إلغاء",
+		"clear": "مسح",
+		"emptyPrompt": "ابدأ الفحص لعرض إحصائياتك هنا"
+	},
+	"scanDetail": {
+		"notFound": "لم يتم العثور على الفحص"
+	}
+}
