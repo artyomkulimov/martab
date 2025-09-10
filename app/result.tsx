@@ -104,7 +104,7 @@ export default function ResultScreen() {
 							<View>
 								<View className="mb-6">
 									<Text className="mb-2 text-2xl font-bold text-gray-900">{result.wasteType}</Text>
-									{result.confidence && (
+									{/*{result.confidence && (
 										<View className="flex-row items-center">
 											<View className="mr-2 rounded-full bg-green-100 px-3 py-1">
 												<Text className="text-xs font-semibold text-green-800">
@@ -112,7 +112,7 @@ export default function ResultScreen() {
 												</Text>
 											</View>
 										</View>
-									)}
+									)}*/}
 								</View>
 								<ActionButtons onDiscard={handleDiscard} onContinue={handleContinue} />
 								<View
