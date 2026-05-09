@@ -5,13 +5,13 @@ meta {
 }
 
 post {
-  url: https://api.runpod.ai/v2/REDACTED_RUNPOD_ENDPOINT_ID/runsync
+  url: {{RUNPOD_ENDPOINT}}
   body: json
   auth: bearer
 }
 
 auth:bearer {
-  token: REDACTED_RUNPOD_API_KEY
+  token: {{RUNPOD_API_KEY}}
 }
 
 body:json {

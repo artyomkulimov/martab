@@ -14,6 +14,15 @@ Tarteeb is a mobile app designed to help users sort their waste properly using A
 
 For initial UI mockups, we are using hardcoded data since we don't know figma :( Database integration and backend setup will be added in future stages.
 
+## Configuration
+
+Copy `.env.example` to `.env` and fill in the RunPod values before using image classification:
+
+```sh
+EXPO_PUBLIC_RUNPOD_API_KEY=
+EXPO_PUBLIC_RUNPOD_ENDPOINT=
+```
+
 ## TODO
 
 - [x] Initialize React Native Expo project
